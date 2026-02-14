@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Online Store</title>
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">shopX</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html" class="active">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+</header>
+
+<section class="products">
+    <h2>Our Products</h2>
+
+    <div class="product-container">
+
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400">
+            <h3>Laptop</h3>
+            <p>₹50000</p>
+            <button onclick="addToCart('Laptop',50000,this.parentElement.querySelector('img').src)">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1679513691641-9aedddc94f96?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGhlYWRwaG9uZXN8ZW58MHx8MHx8fDA%3D">
+            <h3>Headphones</h3>
+            <p>₹2000</p>
+            <button onclick="addToCart('Headphones',2000,this.parentElement.querySelector('img').src)">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
+            <h3>Smartphone</h3>
+            <p>₹30000</p>
+            <button onclick="addToCart('Smartphone',30000,this.parentElement.querySelector('img').src)">Add to Cart</button>
+        </div>
+
+<div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1680018488813-e2682be81ddb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8b2xkJTIwbGFtcHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>lamp</h3>
+            <p>₹2000</p>
+            <button onclick="addToCart('lamp',2000,this.parentElement.querySelector('img').src)">Add to Cart</button>
+        </div>
+<div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBgUPWkPeywBAZ3Q35CWvGfh9oVL455wwyhA&s">
+            <h3>home decor</h3>
+            <p>₹1000</p>
+            <button onclick="addToCart('home decor',10,this.parentElement.querySelector('img').src)">Add to Cart</button>
+        </div>
+
+
+
+
+    </div>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function updateCartCount(){
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function addToCart(name, price, image){
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.qty += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            qty: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert("Product Added To Cart 🛒");
+}
+
+updateCartCount();
+</script>
+
+</body>
+</html>
